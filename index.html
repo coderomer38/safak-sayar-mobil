@@ -64,10 +64,12 @@ li button{width:36px;height:36px;border:0;border-radius:50%;background:var(--tra
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat{padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
 .stat b{display:block;font-size:1.3rem}.stat span{font-size:.72rem;color:var(--muted)}
+.sub-stat{display:block;font-size:.7rem;color:var(--accent2);margin-top:2px}
 .sum{margin-top:14px;font-size:.88rem;text-align:left}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .sum span{color:var(--muted)}.sum b{text-align:right}
 .empty{padding:40px 8px;color:var(--muted)}
+.paylas-btn{width:100%;margin-top:10px}
 @media(max-width:380px){#kisi{flex:1 1 100%}.top .row .btn{flex:1}}
 @media(max-width:360px){.card{padding:14px}.seg button{padding:0 12px}.step{margin-left:0}}
 dialog{width:min(92vw,380px);padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink)}
@@ -220,8 +222,8 @@ function calc(p,bugun){
  const ceza=p.ceza.reduce((a,c)=>a+c.d,0),kIzin=Math.max(0,p.izinHak-p.izin.reduce((a,b)=>a+b,0)),kYol=Math.max(0,p.yol-p.yolK),dusen=kIzin+kYol;
  const bitis=temel+(ceza-dusen)*DAY,brut=(temel-s)/DAY,toplam=Math.max(1,(bitis-s)/DAY);
  const basladi=bugun>=s,bitti=bugun>bitis,gecen=basladi?Math.min(toplam,(bugun-s)/DAY+1):0;
- return{temel,brut,ceza,dusen,kIzin,kYol,bitis,toplam,gecen,basladi,bitti,
-  yuzde:bitti?100:gecen/toplam*100,atarsa:bitti?0:toplam-gecen,safak:bitti?0:Math.max(0,(bitis-bugun)/DAY),baslamaya:(s-bugun)/DAY}}
+ return{temel,brut,ceza,dusen,kIzin,kYol,bitis,toplam,gecen:Math.floor(gecen),basladi,bitti,
+  yuzde:bitti?100:gecen/toplam*100,atarsa:bitti?0:Math.max(0,Math.round(toplam-gecen)),safak:bitti?0:Math.max(0,Math.round((bitis-bugun)/DAY)),baslamaya:Math.round((s-bugun)/DAY)}}
 const fmt=ms=>{const d=new Date(ms);return d.getUTCDate()+" "+AY[d.getUTCMonth()]+" "+d.getUTCFullYear()};
 const wday=ms=>GUN[(new Date(ms).getUTCDay()+6)%7];
 /*END*/
@@ -270,6 +272,7 @@ function render(){const p=P(),h=calc(p),el=$("#res");
  $("#anaKisiAd").textContent=p.ad;
  if(!h){el.innerHTML='<div class="who">'+esc(p.ad)+'</div><p class="empty">Başlamak için sevk başlangıç tarihini seç.</p>';return}
  const pct=h.yuzde,a=Math.PI*(1-pct/100),sx=(200+150*Math.cos(a)).toFixed(1),sy=(200-150*Math.sin(a)).toFixed(1),pt=pct.toFixed(1).replace(".",","),arc="M50 200A150 150 0 0 1 350 200";
+ const ayGun=g=>{const ay=Math.floor(g/30),gn=Math.max(0,Math.round(g-ay*30));return ay>0?ay+" ay "+gn+" gün":gn+" gün"};
  const big=h.bitti?'<div class="big" style="font-size:clamp(1.6rem,7vw,2.4rem);margin-top:14px">Terhis oldun, hayırlı olsun!</div>'
   :'<div class="big">'+h.safak+'</div><div class="muted">şafak '+(h.basladi?"(atarsa "+h.atarsa+")":"(başlamaya "+h.baslamaya+" gün var)")+"</div>";
  el.innerHTML='<div class="who">'+esc(p.ad)+'</div><div class="muted">Terhis tarihin</div><div class="date">'+fmt(h.bitis)+'</div><div class="muted">'+wday(h.bitis)+"</div>"+
@@ -277,11 +280,137 @@ function render(){const p=P(),h=calc(p),el=$("#res");
  '<path class="trk" d="'+arc+'" fill="none" stroke-width="16" stroke-linecap="round"/>'+(pct>0?'<path d="'+arc+'" pathLength="100" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+pct+' 100"/>':"")+
  '<line class="ln" x1="20" y1="216" x2="380" y2="216" stroke-width="2"/><circle class="sun" cx="'+sx+'" cy="'+sy+'" r="13" stroke-width="4"/><text class="pc" x="200" y="172" text-anchor="middle">%'+pt+"</text></svg>"+big+
  '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(pct)+'"><i style="width:'+pct+'%"></i></div>'+
- '<div class="stats"><div class="stat"><b>'+h.gecen+"</b><span>Biten gün</span></div><div class=\"stat\"><b>"+h.atarsa+"</b><span>Atarsa (kalan gün)</span></div><div class=\"stat\"><b>"+Math.floor(h.atarsa/7)+"</b><span>Kalan hafta</span></div></div>"+
- '<div class="sum"><div><span>Temel süre bitişi ('+h.brut+' gün)</span><b>'+fmt(h.temel)+"</b></div><div><span>Cezalardan eklenen</span><b>+"+h.ceza+" gün</b></div><div><span>Kullanılmayan izin ("+h.kIzin+" izin + "+h.kYol+" yol)</span><b>-"+h.dusen+" gün</b></div><div><span>Toplam (izinler düşünce)</span><b>"+h.toplam+" gün</b></div></div>"}
+ '<div class="stats"><div class="stat"><b>'+h.gecen+"</b><span>Biten gün</span><span class=\"sub-stat\">"+ayGun(h.gecen)+"</span></div><div class=\"stat\"><b>"+h.atarsa+"</b><span>Atarsa (kalan gün)</span><span class=\"sub-stat\">"+ayGun(h.atarsa)+"</span></div><div class=\"stat\"><b>"+Math.floor(h.atarsa/7)+"</b><span>Kalan hafta</span><span class=\"sub-stat\">"+(h.atarsa%7)+" gün</span></div></div>"+
+ '<div class="sum"><div><span>Temel süre bitişi ('+h.brut+' gün)</span><b>'+fmt(h.temel)+"</b></div><div><span>Cezalardan eklenen</span><b>+"+h.ceza+" gün</b></div><div><span>Kullanılmayan izin ("+h.kIzin+" izin + "+h.kYol+" yol)</span><b>-"+h.dusen+" gün</b></div><div><span>Toplam (izinler düşünce)</span><b>"+h.toplam+" gün</b></div></div>";
+
+ const pBtn=document.createElement("button");
+ pBtn.type="button";pBtn.className="btn paylas-btn";pBtn.id="hikayePaylas";
+ pBtn.textContent="Hikaye Görseli Oluştur / Paylaş";
+ pBtn.onclick=()=>hikayeOlusturVePaylas(p,h);
+ el.appendChild(pBtn);
+}
 const full=()=>{$("#gor").value=gv();applyTheme();fillTop();fillForm();render()};
 const upd=()=>{save();fillLists();render()};
 const num=v=>{const n=parseInt(v,10);return Number.isFinite(n)&&n>0?n:null};
+
+async function hikayeOlusturVePaylas(p,h){
+ const t=tema(),W=1080,H=1920,c=document.createElement("canvas");
+ c.width=W;c.height=H;const x=c.getContext("2d");
+
+ x.fillStyle=t.bg;x.fillRect(0,0,W,H);
+ if(t.img){
+  try{
+   const im=await new Promise((ok,no)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=no;i.src=t.img});
+   if(t.mod==="tile"){
+    const pat=x.createPattern(im,"repeat");
+    if(pat){x.save();x.scale(2.2,2.2);x.fillStyle=pat;x.fillRect(0,0,W/2.2,H/2.2);x.restore()}
+   }else{
+    const sc=Math.max(W/im.naturalWidth,H/im.naturalHeight);
+    const dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;
+    x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
+   }
+  }catch(_){}
+  const[dr,dg,db2]=rgb(t.dimc);
+  x.fillStyle="rgba("+dr+","+dg+","+db2+","+Math.max(.52,t.dim+.2)+")";
+  x.fillRect(0,0,W,H);
+ }
+
+ const grad=x.createLinearGradient(0,220,0,1700);
+ grad.addColorStop(0,"rgba(0,0,0,.38)");
+ grad.addColorStop(.5,"rgba(0,0,0,.58)");
+ grad.addColorStop(1,"rgba(0,0,0,.42)");
+ x.fillStyle=grad;
+ x.beginPath();x.roundRect(72,220,W-144,1480,48);x.fill();
+ x.strokeStyle=t.line;x.lineWidth=3;x.stroke();
+
+ x.textAlign="center";
+ x.fillStyle=t.accent2;x.font="700 44px system-ui,-apple-system,sans-serif";
+ x.fillText(p.ad.toUpperCase(),W/2,330);
+
+ x.fillStyle=t.muted;x.font="600 34px system-ui,-apple-system,sans-serif";
+ x.fillText("TERHİS TARİHİ",W/2,415);
+
+ x.fillStyle=t.ink;x.font="800 68px system-ui,-apple-system,sans-serif";
+ x.fillText(fmt(h.bitis),W/2,500);
+
+ x.fillStyle=t.muted;x.font="500 34px system-ui,-apple-system,sans-serif";
+ x.fillText(wday(h.bitis),W/2,555);
+
+ const cx=W/2,cy=900,rad=270;
+ x.beginPath();x.arc(cx,cy,rad,Math.PI,0,false);
+ x.strokeStyle=t.track;x.lineWidth=34;x.lineCap="round";x.stroke();
+
+ const pct=Math.max(0,Math.min(100,h.yuzde));
+ if(pct>0){
+  const gArc=x.createLinearGradient(cx-rad,cy,cx+rad,cy);
+  gArc.addColorStop(0,t.accent);gArc.addColorStop(1,t.accent2);
+  x.beginPath();x.arc(cx,cy,rad,Math.PI,Math.PI*(1-pct/100),false);
+  x.strokeStyle=gArc;x.lineWidth=34;x.lineCap="round";x.stroke();
+ }
+
+ const ang=Math.PI*(1-pct/100);
+ x.beginPath();x.arc(cx+rad*Math.cos(ang),cy-rad*Math.sin(ang),22,0,Math.PI*2);
+ x.fillStyle=t.accent2;x.fill();x.lineWidth=6;x.strokeStyle=t.bg;x.stroke();
+
+ const pt=pct.toFixed(1).replace(".",",");
+ x.fillStyle=t.ink;x.font="800 92px system-ui,-apple-system,sans-serif";
+ x.fillText("%"+pt,cx,cy-55);
+
+ if(h.bitti){
+  x.fillStyle=t.accent2;x.font="800 64px system-ui,-apple-system,sans-serif";
+  x.fillText("TERHİS OLDU!",W/2,1130);
+ }else{
+  x.fillStyle=t.ink;x.font="900 185px system-ui,-apple-system,sans-serif";
+  x.fillText(String(h.safak),W/2,1220);
+  x.fillStyle=t.accent2;x.font="700 42px system-ui,-apple-system,sans-serif";
+  x.fillText(h.basladi?"ŞAFAK · ATARSA "+h.atarsa:"BAŞLAMAYA "+h.baslamaya+" GÜN",W/2,1290);
+ }
+
+ const bx=150,by=1360,bw=W-300,bh=24;
+ x.fillStyle=t.track;x.beginPath();x.roundRect(bx,by,bw,bh,12);x.fill();
+ if(pct>0){
+  const gBar=x.createLinearGradient(bx,by,bx+bw,by);
+  gBar.addColorStop(0,t.accent);gBar.addColorStop(1,t.accent2);
+  x.fillStyle=gBar;x.beginPath();x.roundRect(bx,by,bw*(pct/100),bh,12);x.fill();
+ }
+
+ const kutular=[
+  ["BİTEN",h.gecen+" gün"],
+  ["ATARSA",h.atarsa+" gün"],
+  ["KALAN",Math.floor(h.atarsa/7)+" hafta"]
+ ];
+ const kw=(W-240)/3;
+ kutular.forEach(([bas,val],i)=>{
+  const kx=120+i*(kw+15),ky=1430;
+  x.fillStyle=t.field;x.beginPath();x.roundRect(kx,ky,kw,150,24);x.fill();
+  x.strokeStyle=t.line;x.lineWidth=2;x.stroke();
+  x.fillStyle=t.ink;x.font="800 42px system-ui,-apple-system,sans-serif";
+  x.fillText(val,kx+kw/2,ky+68);
+  x.fillStyle=t.muted;x.font="600 26px system-ui,-apple-system,sans-serif";
+  x.fillText(bas,kx+kw/2,ky+116);
+ });
+
+ x.fillStyle=t.muted;x.font="600 28px system-ui,-apple-system,sans-serif";
+ x.fillText("ŞAFAK SAYAR",W/2,1790);
+
+ const blob=await new Promise(res=>c.toBlob(res,"image/png"));
+ if(!blob)return toast("Görsel oluşturulamadı.");
+ const file=new File([blob],"safak-"+(p.ad||"hikaye").toLowerCase().replace(/[^a-z0-9]+/gi,"-")+".png",{type:"image/png"});
+
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{
+   await navigator.share({files:[file],title:"Şafak Sayar — "+p.ad,text:p.ad+" · Şafak "+h.safak+" (Atarsa "+h.atarsa+") · Terhis: "+fmt(h.bitis)});
+   return;
+  }catch(err){
+   if(err&&err.name==="AbortError")return;
+  }
+ }
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=file.name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+ toast("Hikaye görseli indirildi.");
+}
 
 /* ---------- olaylar ---------- */
 function ekranAc(hangisi){
