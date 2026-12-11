@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#14172A;--panel:#1C2040;--field:#171A33;--ink:#F1EEE9;--muted:#9A9DB8;--line:#2D3358;--track:#2F3560;--accent:#E8643C;--accent2:#F4B13D;--on:#fff;--ico-bg:rgba(23,26,51,.72);color-scheme:dark}
+:root{--bg:#14172A;--panel:#1C2040;--field:#171A33;--ink:#F1EEE9;--muted:#9A9DB8;--line:#2D3358;--track:#2F3560;--accent:#E8643C;--accent2:#F4B13D;--on:#fff;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;min-height:100vh;min-height:100dvh;background:transparent;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;touch-action:manipulation}
@@ -29,11 +29,8 @@ input,select,button,.btn{font:inherit;color:var(--ink)}
 input,select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:16px}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
 input:focus-visible,select:focus-visible,button:focus-visible,.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-weight:700;white-space:nowrap;cursor:pointer;text-shadow:var(--ts,none)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-weight:700;white-space:nowrap;cursor:pointer}
 .btn.soft{background:var(--track);color:var(--ink)}
-.btn.ico-btn{width:46px;min-width:46px;padding:0;background:var(--ico-bg);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.btn.ico-btn.prim{background:var(--accent);color:var(--on);border-color:transparent}
-.btn svg{width:22px;height:22px;flex:none;display:block}
 .btn input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;padding:0;border:0}
 .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .main{display:grid;gap:14px;margin-top:12px}
@@ -73,7 +70,7 @@ li button{width:36px;height:36px;border:0;border-radius:50%;background:var(--tra
 .sum span{color:var(--muted)}.sum b{text-align:right}
 .empty{padding:40px 8px;color:var(--muted)}
 .paylas-btn{width:100%;margin-top:10px}
-@media(max-width:380px){#kisi{flex:1 1 100%}.top .row .btn:not(.ico-btn){flex:1}}
+@media(max-width:380px){#kisi{flex:1 1 100%}.top .row .btn{flex:1}}
 @media(max-width:360px){.card{padding:14px}.seg button{padding:0 12px}.step{margin-left:0}}
 dialog{width:min(92vw,380px);padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
@@ -98,7 +95,7 @@ dialog h3{margin:0 0 6px;font-size:1.05rem}dialog p{margin:0 0 10px}
    <h1>Şafak Sayar</h1>
    <div class="aktif-kisi-rozet" id="anaKisiAd"></div>
   </div>
-  <button class="btn ico-btn" id="ayarAc" type="button" aria-label="Kişi ve tema ayarları" title="Kişi &amp; Tema"></button>
+  <button class="btn soft" id="ayarAc" type="button">Kişi &amp; Tema</button>
  </header>
  <main class="main" style="margin-top:0">
   <section class="card res" id="res" aria-live="polite"></section>
@@ -132,26 +129,26 @@ dialog h3{margin:0 0 6px;font-size:1.05rem}dialog p{margin:0 0 10px}
 <section id="ekranYonetim" aria-label="Kişi ve tema yönetimi" hidden>
  <header class="ekran-baslik">
   <h1>Kişi &amp; Tema Yönetimi</h1>
-  <button class="btn ico-btn" id="ayarKapat" type="button" aria-label="Şafak ekranına dön" title="Şafak Ekranı"></button>
+  <button class="btn" id="ayarKapat" type="button">← Şafak Ekranı</button>
  </header>
  <div class="top">
   <div class="card">
    <h2 style="margin-bottom:10px">Kişiler</h2>
    <div class="row">
     <select id="kisi" aria-label="Kişi"></select>
-    <button class="btn ico-btn prim" id="yeni" type="button" aria-label="Yeni kişi ekle" title="Yeni kişi"></button>
-    <button class="btn ico-btn" id="adDegis" type="button" aria-label="Kişi adını düzenle" title="Adı düzenle"></button>
-    <button class="btn ico-btn" id="sil" type="button" aria-label="Kişiyi sil" title="Kişiyi sil"></button>
+    <button class="btn" id="yeni" type="button">+ Yeni</button>
+    <button class="btn soft" id="adDegis" type="button">Adı</button>
+    <button class="btn soft" id="sil" type="button">Sil</button>
    </div>
   </div>
   <div class="card">
    <h2 style="margin-bottom:10px">Tema &amp; Görünüm</h2>
    <div class="row">
     <select id="tema" aria-label="Tema"></select>
-    <label class="btn ico-btn prim" for="gorsel" style="margin:0" aria-label="Görsel tema ekle" title="Görsel ekle"></label>
+    <label class="btn" for="gorsel" style="margin:0;color:var(--on);font-size:1rem">+ Görsel</label>
     <input class="sr" id="gorsel" type="file" accept="image/*">
-    <label class="btn ico-btn" id="renkL" style="margin:0" hidden aria-label="Vurgu rengi seç" title="Renk seç"><input type="color" id="renk" aria-label="Vurgu rengi"></label>
-    <button class="btn ico-btn" id="temaSil" type="button" hidden aria-label="Özel temayı sil" title="Temayı sil"></button>
+    <label class="btn soft" id="renkL" style="margin:0;color:var(--ink);font-size:1rem" hidden>Renk<input type="color" id="renk" aria-label="Vurgu rengi"></label>
+    <button class="btn soft" id="temaSil" type="button" hidden>Temayı sil</button>
    </div>
    <label for="gor">Arka plan görseli netliği</label>
    <input type="range" id="gor" min="0" max="100" step="5" style="padding:0;min-height:0;border:0;background:none;accent-color:var(--accent)">
@@ -177,35 +174,6 @@ const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos",
 const GUN=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
 const KEY="safak.v2",DAY=864e5;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-/* ---------- 10 UI simgesi (24x24 SVG) ---------- */
-const ICO_SVG={
- ayar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7.5" r="3"/><path d="M3.5 18.5v-1a4.5 4.5 0 0 1 6.5-4"/><path d="M16.5 3.5a4 4 0 0 1 0 8h-1.2a1 1 0 0 0-1 1v.5a2 2 0 0 1-2 2h-.3a4 4 0 0 1 4.5-11.5z" stroke="var(--accent2)"/><circle cx="17.5" cy="17.5" r="2.2" stroke="var(--accent2)"/><path d="M17.5 14v1.3M17.5 19.7V21M14 17.5h1.3M19.7 17.5H21" stroke="var(--accent2)"/></svg>',
- geri:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5"/><path d="M14 6.5A6.5 6.5 0 0 1 19.5 13v4.5a2 2 0 0 1-2 2h-1" stroke="var(--accent2)"/></svg>',
- hikaye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="10.5" height="19" rx="2.2"/><path d="M9.2 18.5h2.1"/><path d="M11.5 14.5c0-3.2 2.4-5 5.8-5V7l4.2 3.5-4.2 3.5v-2c-2.2 0-3.8 1-4.5 2.5z" stroke="var(--accent2)"/></svg>',
- bilgiAc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10.5A2 2 0 0 1 6 3.5z"/><path d="M8 9h5M8 12.5h4"/><path d="m14.5 15.5 2.5 2.5 2.5-2.5" stroke="var(--accent2)"/></svg>',
- bilgiKapa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10.5A2 2 0 0 1 6 3.5z"/><path d="M8 9h5M8 12.5h4"/><path d="m14.5 18 2.5-2.5 2.5 2.5" stroke="var(--accent2)"/></svg>',
- yeniKisi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="7.5" r="3.5"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h2.4"/><circle cx="17.5" cy="16.5" r="4" stroke="var(--accent2)"/><path d="M17.5 14.8v3.4M15.8 16.5h3.4" stroke="var(--accent2)"/></svg>',
- adDegis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13H11"/><path d="m13.5 19.5 1-3.8 5.5-5.5 2.8 2.8-5.5 5.5z" stroke="var(--accent2)"/></svg>',
- silKisi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13H11"/><path d="M14.5 14.5h6l-.6 6.5h-4.8zM16 14.5v-1.3h3v1.3M16.5 16.8v2.2M18.5 16.8v2.2" stroke="var(--accent2)"/></svg>',
- gorselEkle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="15" height="13" rx="2"/><circle cx="7.5" cy="8.5" r="1.2"/><path d="m4.5 15 4-4 3 2.5 2.5-2 3.5 3.5"/><circle cx="18" cy="17.5" r="4" fill="var(--panel)" stroke="var(--accent2)"/><path d="M18 19.3v-3.5M16.4 17.4 18 15.8l1.6 1.6" stroke="var(--accent2)"/></svg>',
- renkSec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-8.5 8.5c0 3.3 2 5.2 4.5 5.2h1.6a1.4 1.4 0 0 1 1.4 1.4c0 1.4.9 2.4 2.3 2.4a6.7 6.7 0 0 0 1.2-17.1z"/><circle cx="8" cy="10" r="1" fill="var(--accent2)" stroke="none"/><circle cx="11.5" cy="7.5" r="1" fill="var(--accent2)" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="var(--accent2)" stroke="none"/><path d="m13.5 13.5 6.8-6.8 2.1 2.1-6.8 6.8-2.7.6z" stroke="var(--accent2)"/></svg>',
- temaSil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-8.5 8.5c0 3.3 2 5.2 4.5 5.2h1.6a1.4 1.4 0 0 1 1.4 1.4c0 1.4.9 2.4 2.3 2.4a6.7 6.7 0 0 0 1.2-17.1z"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="11.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><path d="M15 14.5h6l-.6 6.5h-4.8zM16.5 14.5v-1.2h3v1.2M16.3 16.5l2.4 2.4M18.7 16.5l-2.4 2.4" stroke="var(--accent2)"/></svg>'
-};
-const ico=(ad,etiket)=>ICO_SVG[ad]+'<span class="sr">'+esc(etiket)+'</span>';
-
-function mountStaticIcons(){
- $("#ayarAc").innerHTML=ico("ayar","Kişi ve tema ayarları");
- $("#ayarKapat").innerHTML=ico("geri","Şafak ekranına dön");
- $("#yeni").innerHTML=ico("yeniKisi","Yeni kişi ekle");
- $("#adDegis").innerHTML=ico("adDegis","Kişi adını düzenle");
- $("#sil").innerHTML=ico("silKisi","Kişiyi sil");
- $('label[for="gorsel"]').innerHTML=ico("gorselEkle","Görsel tema ekle");
- const renkL=$("#renkL"),renkInp=$("#renk");
- renkL.innerHTML=ico("renkSec","Vurgu rengi seç");
- renkL.appendChild(renkInp);
- $("#temaSil").innerHTML=ico("temaSil","Özel temayı sil");
-}
 
 /* ---------- temalar ---------- */
 const T=(ad,bg,panel,field,ink,muted,line,track,accent,accent2,img,mod,dim,dimc,pa)=>({ad,bg,panel,field,ink,muted,line,track,accent,accent2,img:img||null,mod:mod||"cover",dim:dim||0,dimc:dimc||"#000000",pa:pa||255});
@@ -285,12 +253,7 @@ function ask(o){const d=$("#dlg");return new Promise(res=>{
 const gv=()=>Number.isFinite(db.gor)?db.gor:65;
 function applyTheme(){const t=tema(),s=document.documentElement.style;
  ["bg","field","ink","muted","line","track","accent","accent2"].forEach(k=>s.setProperty("--"+k,t[k]));
- const[r,g,b]=rgb(t.panel);
- const panelOp=t.img?Math.max(.14,.66-gv()*.0045):1;
- const icoOp=t.img?Math.max(.35,.85-gv()*.0045):.92;
- s.setProperty("--panel","rgba("+r+","+g+","+b+","+panelOp+")");
- s.setProperty("--ico-bg","rgba("+r+","+g+","+b+","+icoOp+")");
- s.setProperty("--ts",t.img?"0 1px 6px rgba(0,0,0,.85)":"none");
+ const[r,g,b]=rgb(t.panel);s.setProperty("--panel","rgba("+r+","+g+","+b+","+(t.img?Math.max(.08,.6-gv()*.005):1)+")");s.setProperty("--ts",t.img?"0 1px 5px rgba(0,0,0,.8)":"none");
  s.setProperty("--on",onC(t.accent));s.setProperty("color-scheme",lum(t.bg)>.5?"light":"dark");
  document.querySelector('meta[name="theme-color"]').content=t.bg;
  const bg=$("#bg"),sh=$("#shade");bg.style.backgroundImage=t.img?'url("'+t.img+'")':"none";
@@ -322,11 +285,11 @@ function render(){const p=P(),h=calc(p),el=$("#res");
 
  const pBtn=document.createElement("button");
  pBtn.type="button";pBtn.className="btn paylas-btn";pBtn.id="hikayePaylas";
- pBtn.innerHTML=ico("hikaye","Hikaye görseli oluştur ve paylaş")+"<span>Hikaye Paylaş</span>";
+ pBtn.textContent="Hikaye Görseli Oluştur / Paylaş";
  pBtn.onclick=()=>hikayeOlusturVePaylas(p,h);
  el.appendChild(pBtn);
 }
-const full=()=>{mountStaticIcons();$("#gor").value=gv();applyTheme();fillTop();fillForm();render()};
+const full=()=>{$("#gor").value=gv();applyTheme();fillTop();fillForm();render()};
 const upd=()=>{save();fillLists();render()};
 const num=v=>{const n=parseInt(v,10);return Number.isFinite(n)&&n>0?n:null};
 
