@@ -1,5 +1,5 @@
 // Şafak Sayar servis çalışanı: çevrimdışı çalışma. Dosyaları değiştirince SURUM'u artır.
-const SURUM = "safak-v3-1";
+const SURUM = "safak-v3-2";
 const DOSYALAR = ["./", "index.html", "app.js", "css/tailwind.css", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "apple-touch-icon.png", "temalar/kamuflaj.jpg", "temalar/anime_kirmizi.jpg",
   "temalar/anime_anahtar.jpg", "temalar/anime_itachi.jpg", "temalar/futbol_siyah_beyaz.jpg",

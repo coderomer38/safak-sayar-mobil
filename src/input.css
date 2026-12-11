@@ -16,3 +16,4 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
 [hidden]{display:none!important}
 #sayac{text-shadow:var(--ts,none)}
 #sayac svg text{paint-order:stroke;stroke:var(--tk,none);stroke-width:3px;stroke-linejoin:round}
+html, body { max-width: 100%; overflow-x: clip; }

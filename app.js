@@ -201,7 +201,7 @@ function alanlar(){
   $('#gun').value = x ? x.getUTCDate() : ''; $('#ay').value = x ? x.getUTCMonth() : ''; $('#yil').value = x ? x.getUTCFullYear() : '';
   $('#gor').value = db.gorunur; $('#sure').value = p.sure; $('#ozel').value = p.ozel; $('#ozel').classList.toggle('hidden', p.sure!=='ozel');
   document.querySelectorAll('#yol button').forEach(b => { const on=+b.dataset.v===p.yol;
-    b.className = 'min-h-11 flex-1 px-4 ' + (on ? 'bg-accent font-bold text-onaccent' : 'bg-field'); b.setAttribute('aria-pressed',on); });
+    b.className = 'min-h-11 flex-1 whitespace-nowrap px-4 ' + (on ? 'bg-accent font-bold text-onaccent' : 'bg-field'); b.setAttribute('aria-pressed',on); });
   $('#yolK').textContent = p.yolK; $('#izinH').value = p.izinHak; $('#izinNot').textContent = NOT[p.sure]||''; listeler();
 }
 function hepsi(){ temaUygula(); secenekler(); alanlar(); cizim(); }
