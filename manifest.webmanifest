@@ -1,17 +1,17 @@
 {
   "name": "Şafak Sayar",
-  "short_name": "Şafak",
-  "description": "Askerlik şafak sayar: terhis tarihi, kalan gün ve yüzde ilerleme.",
+  "short_name": "Şafak Sayar",
+  "description": "Terhise kaç şafak kaldığını gösteren sayaç.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#14172A",
   "theme_color": "#14172A",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
